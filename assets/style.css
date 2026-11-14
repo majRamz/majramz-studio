@@ -1,0 +1,168 @@
+/* Majramz Studio — styles communs (couleurs d'Event Sport). */
+@font-face {
+  font-family: "Unbounded";
+  src: url("fonts/Unbounded-800.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-500.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-800.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --bg-deep: #051109;
+  --bg-green: #0d3216;
+  --lime: #47e25c;
+  --lime-ink: #06200c;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --faint: rgba(255, 255, 255, 0.5);
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-deep);
+  background-image: radial-gradient(ellipse at top, var(--bg-green) 0%, var(--bg-deep) 70%);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+a { color: var(--lime); }
+a:hover { text-decoration-thickness: 2px; }
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+header.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+header.top a.brand {
+  color: var(--text);
+  text-decoration: none;
+  font-family: "Unbounded", sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+header.top a.brand span { color: var(--lime); }
+header.top nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  margin-left: 16px;
+}
+header.top nav a:hover { color: var(--text); }
+
+h1, h2, h3 {
+  font-family: "Unbounded", sans-serif;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+h1 { font-size: clamp(32px, 8vw, 52px); }
+h2 { font-size: clamp(20px, 5vw, 26px); margin-top: 40px; }
+h3 { font-size: 17px; margin-top: 28px; }
+
+.lead { font-size: 18px; color: var(--muted); max-width: 560px; }
+
+.pill {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--lime-ink);
+  font-weight: 800;
+  border-radius: 8px;
+  padding: 0 8px;
+}
+
+.card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 20px;
+}
+
+.app-card {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text);
+  margin-top: 16px;
+  transition: border-color 0.15s;
+}
+.app-card:hover { border-color: var(--lime); }
+.app-card img { width: 72px; height: 72px; border-radius: 18px; flex: none; }
+.app-card strong { font-family: "Unbounded", sans-serif; font-size: 18px; display: block; }
+.app-card span { color: var(--muted); font-size: 14px; }
+
+.hero-icon { width: 112px; height: 112px; border-radius: 26px; margin-bottom: 20px; }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+}
+.features li { margin: 0; }
+.features strong { display: block; margin-bottom: 4px; }
+.features span { color: var(--muted); font-size: 14px; }
+
+.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.store {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 200px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  color: var(--text);
+  text-decoration: none;
+}
+.store small { color: var(--faint); font-size: 12px; }
+.store b { font-size: 16px; }
+a.store.live { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
+a.store.live small { color: var(--lime-ink); opacity: 0.75; }
+
+.prose p, .prose li { color: var(--muted); }
+.prose strong { color: var(--text); }
+.prose ul { padding-left: 20px; }
+
+.lang-switch { font-size: 14px; color: var(--faint); margin-bottom: 8px; }
+
+footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--glass-border);
+  color: var(--faint);
+  font-size: 13px;
+}
+footer a { color: var(--muted); }

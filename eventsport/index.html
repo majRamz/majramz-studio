@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Sport</title>
+  <meta name="description" content="Event Sport, l'app gratuite pour ne rater aucun match : agenda, heure en France, chaîne TV exacte, scores en direct et alertes de but.">
+  <meta name="theme-color" content="#0d3216">
+  <meta property="og:title" content="Event Sport">
+  <meta property="og:description" content="Ne rate plus aucun match : l'heure, la chaîne TV et les scores en direct.">
+  <meta property="og:image" content="https://majramz-studio.fr/assets/eventsport-icon.png">
+  <link rel="icon" href="../assets/eventsport-icon.png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script>
+    // Liens des stores : à renseigner à la publication. Quand ils sont
+    // remplis, la page envoie directement chaque téléphone vers son store
+    // (lien partagé depuis l'app : AppConfig.downloadUrl).
+    var STORES = {
+      appStore: "",   // ex. https://apps.apple.com/fr/app/event-sport/id0000000000
+      googlePlay: ""  // ex. https://play.google.com/store/apps/details?id=com.majramz.eventsport
+    };
+    (function () {
+      var ua = navigator.userAgent || "";
+      var iOS = /iPhone|iPad|iPod/.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var android = /Android/.test(ua);
+      if (iOS && STORES.appStore) location.replace(STORES.appStore);
+      else if (android && STORES.googlePlay) location.replace(STORES.googlePlay);
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/">MAJRAMZ <span>STUDIO</span></a>
+      <nav>
+        <a href="/eventsport/confidentialite/">Confidentialité</a>
+        <a href="mailto:contact@majramz-studio.fr">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <img class="hero-icon" src="../assets/eventsport-icon.png" alt="Logo Event Sport" width="112" height="112">
+      <h1>EVENT <span style="color: var(--lime)">SPORT</span></h1>
+      <p class="lead">Ne rate plus aucun <span class="pill">match</span>. L'app gratuite qui te dit quand, sur quelle chaîne, et le score en direct.</p>
+
+      <div class="stores" id="stores">
+        <a class="store" id="store-ios">
+          <small>Bientôt sur</small>
+          <b>App Store</b>
+        </a>
+        <a class="store" id="store-android">
+          <small>Bientôt sur</small>
+          <b>Google Play</b>
+        </a>
+      </div>
+
+      <ul class="features">
+        <li class="card"><strong>L'agenda de tes matchs</strong><span>Jour, semaine ou mois, filtré par compétition : Ligue 1, Ligue des champions, Premier League, CAN…</span></li>
+        <li class="card"><strong>Heure et chaîne en France</strong><span>Toujours à l'heure de Paris, avec la chaîne TV qui diffuse le match.</span></li>
+        <li class="card"><strong>Scores en direct</strong><span>Le score se met à jour pendant le match, avec la minute et le buteur.</span></li>
+        <li class="card"><strong>Alertes</strong><span>Un rappel avant le coup d'envoi et une alerte à chaque but des matchs que tu suis.</span></li>
+        <li class="card"><strong>Partage en story</strong><span>Une affiche du match prête pour Instagram, TikTok, Snapchat ou WhatsApp.</span></li>
+        <li class="card"><strong>Gratuit, sans compte</strong><span>Aucune inscription, aucune donnée personnelle collectée.</span></li>
+      </ul>
+
+      <p class="prose"><strong>Bientôt :</strong> rugby, basket, tennis, Formule 1 et d'autres sports arrivent dans les prochaines mises à jour.</p>
+    </main>
+
+    <footer>
+      © 2026 Majramz Studio ·
+      <a href="/eventsport/confidentialite/">Politique de confidentialité</a> ·
+      <a href="/mentions-legales/">Mentions légales</a> ·
+      <a href="mailto:contact@majramz-studio.fr">contact@majramz-studio.fr</a>
+    </footer>
+  </div>
+  <script>
+    // Boutons actifs dès qu'un lien de store est renseigné.
+    [["store-ios", STORES.appStore], ["store-android", STORES.googlePlay]].forEach(function (s) {
+      if (!s[1]) return;
+      var a = document.getElementById(s[0]);
+      a.href = s[1];
+      a.className = "store live";
+      a.querySelector("small").textContent = "Télécharger sur";
+    });
+  </script>
+</body>
+</html>
