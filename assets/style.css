@@ -152,6 +152,31 @@ h3 { font-size: 17px; margin-top: 28px; }
 a.store.live { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
 a.store.live small { color: var(--lime-ink); opacity: 0.75; }
 
+/* Badges officiels des stores : jamais modifiés, seulement dimensionnés
+   (le PNG de Google téléchargé n'a pas de marge : même hauteur). */
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; }
+.badges a { display: inline-flex; line-height: 0; }
+.badges .badge-apple,
+.badges .badge-google { height: 48px; width: auto; }
+
+.socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 14px;
+}
+.socials a:hover { border-color: var(--lime); }
+/* Logos officiels des réseaux (Simple Icons, licence CC0), en blanc. */
+.socials img { width: 18px; height: 18px; flex: none; }
+
 .prose p, .prose li { color: var(--muted); }
 .prose strong { color: var(--text); }
 .prose ul { padding-left: 20px; }

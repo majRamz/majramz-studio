@@ -44,27 +44,37 @@
       <h1>EVENT <span style="color: var(--lime)">SPORT</span></h1>
       <p class="lead">Ne rate plus aucun <span class="pill">match</span>. L'app gratuite qui te dit quand, sur quelle chaîne, et le score en direct.</p>
 
-      <div class="stores" id="stores">
-        <a class="store" id="store-ios">
-          <small>Bientôt sur</small>
-          <b>App Store</b>
+      <!-- Badges officiels (non modifiés) : fichiers fournis par Apple et
+           Google, à placer dans assets/ (voir CLAUDE.md d'Event Sport). -->
+      <div class="badges">
+        <a href="https://apps.apple.com/fr/app/id6836529189">
+          <img class="badge-apple" src="../assets/badge-app-store-fr.svg" alt="Télécharger dans l'App Store">
         </a>
-        <a class="store" id="store-android">
-          <small>Bientôt sur</small>
-          <b>Google Play</b>
+        <a href="https://play.google.com/store/apps/details?id=com.majramz.eventsport">
+          <img class="badge-google" src="../assets/badge-google-play-fr.png" alt="Disponible sur Google Play">
         </a>
       </div>
 
       <ul class="features">
-        <li class="card"><strong>L'agenda de tes matchs</strong><span>Jour, semaine ou mois, filtré par compétition : Ligue 1, Ligue des champions, Premier League, CAN…</span></li>
-        <li class="card"><strong>Heure et chaîne en France</strong><span>Toujours à l'heure de Paris, avec la chaîne TV qui diffuse le match.</span></li>
-        <li class="card"><strong>Scores en direct</strong><span>Le score se met à jour pendant le match, avec la minute et le buteur.</span></li>
-        <li class="card"><strong>Alertes</strong><span>Un rappel avant le coup d'envoi et une alerte à chaque but des matchs que tu suis.</span></li>
+        <li class="card"><strong>L'agenda de tes matchs</strong><span>Jour, semaine ou mois, filtré par compétition : Ligue 1, Ligue des champions, Premier League, Coupe de France, CAN…</span></li>
+        <li class="card"><strong>Heure et chaîne en France</strong><span>Toujours à l'heure de Paris, avec toutes les chaînes TV qui diffusent le match.</span></li>
+        <li class="card"><strong>Scores et buteurs en direct</strong><span>Le score se met à jour pendant le match, avec chaque buteur et sa minute sur la fiche du match.</span></li>
+        <li class="card"><strong>Alertes</strong><span>Un rappel avant le coup d'envoi, puis une alerte à chaque but, à la mi-temps et à la fin des matchs que tu suis.</span></li>
+        <li class="card"><strong>Dans ton calendrier</strong><span>Ajoute un match à venir au calendrier de ton téléphone en un geste.</span></li>
         <li class="card"><strong>Partage en story</strong><span>Une affiche du match prête pour Instagram, TikTok, Snapchat ou WhatsApp.</span></li>
         <li class="card"><strong>Gratuit, sans compte</strong><span>Aucune inscription, aucune donnée personnelle collectée.</span></li>
       </ul>
 
       <p class="prose"><strong>Bientôt :</strong> rugby, basket, tennis, Formule 1 et d'autres sports arrivent dans les prochaines mises à jour.</p>
+
+      <h2>Suis-nous</h2>
+      <p class="prose">Les matchs du soir et leurs chaînes, chaque jour de match.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/eventsport.app/"><img src="../assets/icons/instagram.svg" alt="">Instagram</a>
+        <a href="https://www.tiktok.com/@eventsport.app"><img src="../assets/icons/tiktok.svg" alt="">TikTok</a>
+        <a href="https://www.snapchat.com/add/eventsport.app"><img src="../assets/icons/snapchat.svg" alt="">Snapchat</a>
+        <a href="https://www.facebook.com/eventsportfr"><img src="../assets/icons/facebook.svg" alt="">Facebook</a>
+      </div>
 
       <h2>Assistance</h2>
       <p class="prose">Une question, un problème avec l'app ? Écris-nous à <a href="mailto:contact@majramz-studio.fr">contact@majramz-studio.fr</a> : on te répond rapidement.</p>
@@ -78,15 +88,5 @@
       <a href="mailto:contact@majramz-studio.fr">contact@majramz-studio.fr</a>
     </footer>
   </div>
-  <script>
-    // Boutons actifs dès qu'un lien de store est renseigné.
-    [["store-ios", STORES.appStore], ["store-android", STORES.googlePlay]].forEach(function (s) {
-      if (!s[1]) return;
-      var a = document.getElementById(s[0]);
-      a.href = s[1];
-      a.className = "store live";
-      a.querySelector("small").textContent = "Télécharger sur";
-    });
-  </script>
 </body>
 </html>
